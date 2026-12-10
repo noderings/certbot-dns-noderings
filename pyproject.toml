@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certbot-dns-noderings"
+description = "NodeRings DNS Authenticator plugin for Certbot"
+authors = [{name = "NodeRings"}]
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dynamic = ["version"]
+keywords = ["certbot", "letsencrypt", "acme", "dns-01", "noderings"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Plugins",
+    "Intended Audience :: System Administrators",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Internet :: Name Service (DNS)",
+    "Topic :: Security",
+    "Topic :: System :: Installation/Setup",
+    "Topic :: System :: Networking",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "certbot>=3.0.0",
+    "requests>=2.27.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-cov", "requests_mock"]
+dev = ["pytest", "pytest-cov", "requests_mock", "mypy", "types-requests", "pyflakes", "build", "twine"]
+
+[project.entry-points."certbot.plugins"]
+dns-noderings = "certbot_dns_noderings._internal.dns_noderings:Authenticator"
+
+[project.urls]
+Homepage = "https://github.com/noderings/certbot-dns-noderings"
+Source = "https://github.com/noderings/certbot-dns-noderings"
+Issues = "https://github.com/noderings/certbot-dns-noderings/issues"
+
+[tool.setuptools.dynamic]
+version = {attr = "certbot_dns_noderings.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["certbot_dns_noderings*"]
+
+[tool.pytest.ini_options]
+pythonpath = "."
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.mypy]
+strict = false
+check_untyped_defs = true
+ignore_missing_imports = true

@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv venv && uv pip install -e '.[dev]'
+      - run: uv run --no-sync pyflakes certbot_dns_noderings
+      - run: uv run --no-sync mypy certbot_dns_noderings
+      - run: uv run --no-sync pytest --cov=certbot_dns_noderings --cov-fail-under=100 certbot_dns_noderings
+      - name: Certbot finds the plugin
+        run: |
+          d=$(mktemp -d)
+          uv run --no-sync certbot plugins --config-dir "$d/c" --work-dir "$d/w" --logs-dir "$d/l" | grep -q dns-noderings
+      - name: Build
+        run: uv build && uvx twine check dist/*
