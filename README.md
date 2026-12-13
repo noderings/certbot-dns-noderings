@@ -1,5 +1,9 @@
 # certbot-dns-noderings
 
+[![CI](https://github.com/noderings/certbot-dns-noderings/actions/workflows/ci.yml/badge.svg)](https://github.com/noderings/certbot-dns-noderings/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/certbot-dns-noderings.svg)](https://pypi.org/project/certbot-dns-noderings/)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/noderings/certbot-dns-noderings/blob/main/LICENSE)
+
 A [Certbot](https://certbot.eff.org/) DNS plugin for
 [NodeRings DNS](https://noderings.com/geodns). It answers `dns-01` challenges by
 adding a TXT record through the NodeRings API and removes it again afterwards,
@@ -76,6 +80,12 @@ pip install -e '.[dev]'
 pytest --cov=certbot_dns_noderings certbot_dns_noderings
 mypy certbot_dns_noderings
 ```
+
+## Links
+
+- Website: [noderings.com](https://noderings.com)
+- Docs: [docs.noderings.com](https://docs.noderings.com)
+- NodeRings DNS: [noderings.com/geodns](https://noderings.com/geodns)
 
 ## License
 
